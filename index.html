@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bradley's Bookshelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     CONFIGURATION
+     ============================================ */
+  :root {
+    --bg: #fffef9;
+    --text: #2C2C2C;
+    --text-muted: #5a6068;
+    --accent: #15588D;
+    --accent-hover: #0e4270;
+    --orange: #F37652;
+    --orange-hover: #e0613d;
+    --orange-light: rgba(243, 118, 82, 0.10);
+    --orange-glow: rgba(243, 118, 82, 0.22);
+    --green-deep: #2D5A27;
+    --green-mid: #4A7A3F;
+    --green-light: #7BA672;
+    --red-door: #8B2B23;
+    --card-bg: #FFFFFF;
+    --card-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    --border: #e6dfd6;
+    --font-display: 'EB Garamond', Georgia, serif;
+    --font-body: 'Poppins', -apple-system, sans-serif;
+    --radius: 12px;
+  }
+
+  /* ============================================
+     BASE
+     ============================================ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============================================
+     HERO SECTION
+     ============================================ */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 1rem;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('NewDoors.png') center center / cover no-repeat;
+    opacity: 0.22;
+    z-index: 0;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    z-index: 1;
+  }
+
+  .hero > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============================================
+     HEADER
+     ============================================ */
+  .site-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem 1rem;
+    text-align: center;
+  }
+
+  .site-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin-bottom: 0.6rem;
+    color: var(--accent);
+  }
+
+  .site-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .book-count {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ============================================
+     FILTERS
+     ============================================ */
+  .filters {
+    max-width: 1200px;
+    margin: 1.8rem auto 0;
+    padding: 0 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .filter-btn {
+    background: var(--orange-light);
+    color: var(--orange);
+    border: none;
+    padding: 0.45rem 1rem;
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    background: var(--orange);
+    color: #fff;
+  }
+
+  .filter-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* ============================================
+     SEARCH
+     ============================================ */
+  .search-wrap {
+    max-width: 1200px;
+    margin: 1.2rem auto 0;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    max-width: 380px;
+    padding: 0.6rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    background: var(--card-bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-wrap input::placeholder { color: #b0aaa2; }
+  .search-wrap input:focus { border-color: var(--accent); }
+
+  /* ============================================
+     GRID SECTION — bookshelf background
+     ============================================ */
+  .grid-section {
+    position: relative;
+    z-index: 2;
+    padding: 2rem 0 4rem;
+  }
+
+  /* ============================================
+     SORT CONTROLS
+     ============================================ */
+  .sort-bar {
+    max-width: 1200px;
+    margin: 0 auto 1rem;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .sort-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 0.25rem;
+  }
+
+  .sort-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1.5px solid var(--border);
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .sort-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .sort-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ============================================
+     GRID
+     ============================================ */
+  .grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* ============================================
+     PIN CARD
+     ============================================ */
+  .card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    background: var(--card-bg);
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+    opacity: 0;
+    animation: fadeUp 0.45s ease forwards;
+    will-change: transform;
+  }
+
+  .card:hover {
+    box-shadow:
+      0 4px 16px rgba(243,118,82,0.15),
+      0 0 0 2px var(--orange),
+      0 10px 36px var(--orange-glow);
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============================================
+     STATUS RIBBON — top-left corner
+     ============================================ */
+  .card-ribbon {
+    position: absolute;
+    top: 12px;
+    left: -6px;
+    z-index: 3;
+    padding: 0.25rem 0.7rem 0.25rem 0.55rem;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fff;
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  /* Small triangle fold under ribbon */
+  .card-ribbon::before {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    border-style: solid;
+    border-width: 5px 6px 0 0;
+  }
+
+  /* Status-specific colors — forest greens from hero image */
+  .card-ribbon.status-read {
+    background: var(--green-deep);
+    color: #fff;
+  }
+  .card-ribbon.status-read::before {
+    border-color: #1E3D1A transparent transparent transparent;
+  }
+
+  .card-ribbon.status-reading {
+    background: var(--green-mid);
+    color: #fff;
+  }
+  .card-ribbon.status-reading::before {
+    border-color: #3A6232 transparent transparent transparent;
+  }
+
+  .card-ribbon.status-want-to-read {
+    background: var(--green-light);
+    color: #1E3D1A;
+  }
+  .card-ribbon.status-want-to-read::before {
+    border-color: #5E8A55 transparent transparent transparent;
+  }
+
+  /* Cover image */
+  .card-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background: var(--orange-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .card:hover .card-cover img {
+    transform: scale(1.06);
+  }
+
+  .card-cover .placeholder {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    color: var(--border);
+    user-select: none;
+  }
+
+  /* Hover overlay */
+  .card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(
+      to top,
+      rgba(44, 44, 44, 0.96) 0%,
+      rgba(44, 44, 44, 0.90) 50%,
+      rgba(44, 44, 44, 0.0) 100%
+    );
+    padding: 3.5rem 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .card:hover .card-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .card-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: var(--orange);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 0.1rem;
+  }
+
+  .card-author {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 0.35rem;
+  }
+
+  .card-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-stars {
+    color: #F5C842;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+  }
+
+  .card-score {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .card-review {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.45;
+    margin-bottom: 0.6rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: background 0.2s;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-link:hover { background: var(--orange-hover); }
+
+  .card-link svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+
+  .card-read-more {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.02em;
+  }
+
+  /* ============================================
+     EMPTY STATE
+     ============================================ */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  /* ============================================
+     PIN BADGE — pinned books
+     ============================================ */
+  .card-pin {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 4;
+    width: 28px;
+    height: 28px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  /* ============================================
+     FOOTER PARALLAX SECTION
+     ============================================ */
+  .footer-image-section {
+    position: relative;
+    overflow: hidden;
+    margin-top: -18rem;
+    padding-top: 18rem;
+  }
+
+  .footer-image-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('NewDoors.png') center center / cover no-repeat;
+    opacity: 0.22;
+    z-index: 0;
+  }
+
+  /* Fade from page bg into the image */
+  .footer-image-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    background: linear-gradient(to bottom, var(--bg), transparent);
+    z-index: 1;
+  }
+
+  .footer-image-section > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============================================
+     FOOTER
+     ============================================ */
+  .site-footer {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .site-footer a { color: var(--accent); text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
+
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  @media (max-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.3rem;
+      padding: 0 1.5rem;
+    }
+    .site-header, .filters, .search-wrap, .site-footer, .sort-bar { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      padding: 0 1rem;
+    }
+    .site-header { padding: 2rem 1rem 0.8rem; }
+    .filters, .search-wrap, .site-footer, .sort-bar { padding-left: 1rem; padding-right: 1rem; }
+    .card-title { font-size: 1.1rem; }
+    .card-review { -webkit-line-clamp: 2; }
+    .card-overlay { padding: 3rem 0.8rem 0.9rem; }
+  }
+
+  @media (max-width: 420px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      padding: 0 0.75rem;
+    }
+    .site-header { padding: 1.5rem 0.75rem 0.6rem; }
+    .site-header h1 { font-size: 1.8rem; }
+    .site-header p { font-size: 0.9rem; }
+    .filters, .search-wrap, .sort-bar { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .filter-btn { font-size: 0.78rem; padding: 0.35rem 0.75rem; }
+    .card-title { font-size: 0.95rem; }
+    .card-author { font-size: 0.7rem; }
+    .card-stars { font-size: 0.75rem; }
+    .card-review { font-size: 0.7rem; -webkit-line-clamp: 2; }
+    .card-link { font-size: 0.68rem; padding: 0.3rem 0.6rem; }
+    .card-read-more { font-size: 0.65rem; }
+    .card-overlay { padding: 2.5rem 0.6rem 0.7rem; }
+    .card-ribbon { font-size: 0.55rem; padding: 0.2rem 0.5rem 0.2rem 0.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <header class="site-header">
+    <h1>Bradley's Bookshelf</h1>
+    <p>Books that shaped how I think. Honest reviews, personal favorites, and a few that changed everything.</p>
+    <div class="book-count" id="bookCount"></div>
+  </header>
+
+  <div class="filters" id="filters"></div>
+
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Search by title, author, or tag...">
+  </div>
+</div>
+
+<div class="grid-section">
+  <div class="sort-bar" id="sortBar">
+    <span class="sort-label">Sort:</span>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="footer-image-section">
+  <footer class="site-footer">
+    <p>Links go to Amazon. As an affiliate I may earn from qualifying purchases — at no extra cost to you.</p>
+    <p style="margin-top:0.4rem;">Back to <a href="https://bradleywargo.com">bradleywargo.com</a></p>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   BOOK DATA — Add new books here. The page builds itself.
+   =====================================================================
+
+   Each book object:
+   {
+     title:    "Book Title",
+     author:   "Author Name",
+     slug:     "book-title",              // used for subpage URL (lowercase, hyphens)
+     cover:    "https://covers.openlibrary.org/b/isbn/ISBN-L.jpg",
+     tags:     ["Tag1", "Tag2"],
+     rating:   8,                          // 1-10 (displayed as stars + score)
+     status:   "read",                     // "read", "reading", or "want-to-read"
+     review:   "Your short review.",
+     amazon:   "https://www.amazon.com/dp/ASIN?tag=YOURTAG-20",
+     pinned:      true,                       // (optional) floats to top of any sort
+     lastUpdated: "2026-03-01"                // YYYY-MM-DD — drives "Recent" sort
+   }
+
+   COVER IMAGES: Use -L for large covers from OpenLibrary.
+   URL pattern: https://covers.openlibrary.org/b/isbn/ISBN-L.jpg
+   If a cover doesn't load, try a different ISBN edition for the same book.
+
+   STATUS: Controls the ribbon on the top-left of each card.
+     "read"         = deep forest green ribbon — "Finished"
+     "reading"      = medium green ribbon — "Reading Now"
+     "want-to-read" = sage green ribbon — "On My List"
+   Omit the field to show no ribbon.
+
+   RATING: Score out of 10. Translates to stars automatically:
+     10 = 5 stars, 9 = 4.5, 8 = 4, 7 = 3.5, 6 = 3, etc.
+     Omit for books you haven't rated yet.
+
+   SUB-PAGES: Clicking a card goes to /slug.html — create that file
+   in the same repo for a detailed review page.
+   ===================================================================== */
+
+const books = [
+  {
+    title: "Atomic Habits",
+    author: "James Clear",
+    slug: "atomic-habits",
+    cover: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+    tags: ["Self-Improvement", "Productivity"],
+    rating: 9,
+    status: "read",
+    lastUpdated: "2025-12-15",
+    review: "The most actionable book on habits I've ever read. Clear breaks down the science of tiny changes into a framework you can actually use starting today.",
+    amazon: "https://www.amazon.com/dp/0735211299?tag=YOURTAG-20"
+  },
+  {
+    title: "The Psychology of Money",
+    author: "Morgan Housel",
+    slug: "psychology-of-money",
+    cover: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+    tags: ["Finance", "Psychology"],
+    rating: 10,
+    status: "read",
+    lastUpdated: "2026-01-20",
+    review: "Not a how-to-invest book — it's about how we think about money, risk, and enough. Each chapter is a standalone essay that reframes something you thought you understood.",
+    amazon: "https://www.amazon.com/dp/0857197681?tag=YOURTAG-20"
+  },
+  {
+    title: "Confessions",
+    author: "Saint Augustine",
+    slug: "confessions",
+    cover: "https://covers.openlibrary.org/b/isbn/9780140441147-L.jpg",
+    tags: ["Philosophy", "Faith", "Classics"],
+    rating: 8,
+    status: "read",
+    lastUpdated: "2025-11-02",
+    review: "One of the oldest memoirs ever written, and still one of the most honest. Augustine wrestles with desire, restlessness, and meaning in a way that feels shockingly modern.",
+    amazon: "https://www.amazon.com/dp/0140441147?tag=YOURTAG-20"
+  },
+  {
+    title: "The Fellowship of the Ring",
+    author: "J.R.R. Tolkien",
+    slug: "fellowship-of-the-ring",
+    cover: "https://covers.openlibrary.org/b/isbn/9780547928210-L.jpg",
+    tags: ["Fantasy", "Classics"],
+    rating: 10,
+    status: "read",
+    lastUpdated: "2025-10-05",
+    review: "The book that built the fantasy genre. Tolkien's world-building is unmatched — every re-read reveals another layer. The journey from the Shire still gives me chills.",
+    amazon: "https://www.amazon.com/dp/0547928211?tag=YOURTAG-20"
+  },
+  {
+    title: "The Two Towers",
+    author: "J.R.R. Tolkien",
+    slug: "the-two-towers",
+    cover: "https://covers.openlibrary.org/b/isbn/9780547928203-L.jpg",
+    tags: ["Fantasy", "Classics"],
+    status: "want-to-read",
+    lastUpdated: "2025-09-18",
+    review: "The Fellowship is broken but the story splits into two threads that are somehow both the best part. Helm's Deep alone makes this worth the commitment.",
+    amazon: "https://www.amazon.com/dp/0547928203?tag=YOURTAG-20"
+  },
+  {
+    title: "The Return of the King",
+    author: "J.R.R. Tolkien",
+    slug: "the-return-of-the-king",
+    cover: "https://covers.openlibrary.org/b/isbn/9780547928197-L.jpg",
+    tags: ["Fantasy", "Classics"],
+    status: "want-to-read",
+    lastUpdated: "2025-09-18",
+    review: "Everything Tolkien built across two books comes together here. The ending is famously long, and every page of it is earned.",
+    amazon: "https://www.amazon.com/dp/0547928197?tag=YOURTAG-20"
+  },
+  {
+    title: "Dune",
+    author: "Frank Herbert",
+    slug: "dune",
+    cover: "https://covers.openlibrary.org/b/isbn/9780340960196-L.jpg",
+    tags: ["Sci-Fi", "Classics"],
+    rating: 9,
+    status: "read",
+    lastUpdated: "2026-02-10",
+    review: "Politics, ecology, religion, and war woven into one planet. Herbert created something that feels more like history than fiction. Dense on first read but infinitely rewarding.",
+    amazon: "https://www.amazon.com/dp/0441172717?tag=YOURTAG-20"
+  },
+  {
+    title: "Orthodoxy",
+    author: "G.K. Chesterton",
+    slug: "orthodoxy",
+    cover: "https://covers.openlibrary.org/b/isbn/9780898705522-L.jpg",
+    tags: ["Philosophy", "Faith"],
+    rating: 10,
+    status: "reading",
+    lastUpdated: "2026-03-12",
+    review: "Chesterton argues his way into Christianity using paradox, wit, and an almost reckless joy. Every chapter has a sentence that stops you cold. A book that thinks out loud.",
+    amazon: "https://www.amazon.com/Orthodoxy-G-K-Chesterton-G-K/dp/1657592197"
+  },
+  {
+    title: "Die with Zero",
+    author: "Bill Perkins",
+    slug: "die-with-zero",
+    cover: "https://covers.openlibrary.org/b/isbn/9780358567097-L.jpg",
+    tags: ["Finance", "Self-Improvement"],
+    rating: 7,
+    status: "want-to-read",
+    pinned: true,
+    lastUpdated: "2026-03-01",
+    review: "A provocative case for spending your money while you can actually enjoy it. Not about being reckless — about being intentional with your time and resources before it's too late.",
+    amazon: "https://www.amazon.com/dp/0358099765?tag=YOURTAG-20"
+  }
+];
+
+/* =====================================================================
+   EVERYTHING BELOW IS AUTO-GENERATED
+   ===================================================================== */
+
+function toSlug(title) {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+// Rating out of 10 -> star display
+// 10=5, 9=4.5, 8=4, 7=3.5, 6=3, etc.
+function starsHTML(rating) {
+  const fullStars = Math.floor(rating / 2);
+  const halfStar = rating % 2 === 1;
+  const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+  return '\u2605'.repeat(fullStars) + (halfStar ? '\u00BD' : '') + '\u2606'.repeat(emptyStars);
+}
+
+// Status ribbon labels
+const statusLabels = {
+  'read': 'Finished',
+  'reading': 'Reading Now',
+  'want-to-read': 'On My List'
+};
+
+// Collect all unique tags
+const allTags = [...new Set(books.flatMap(b => b.tags))].sort();
+
+// Render filters
+const filtersEl = document.getElementById('filters');
+const allBtn = document.createElement('button');
+allBtn.className = 'filter-btn active';
+allBtn.textContent = 'All';
+allBtn.addEventListener('click', () => setFilter(null));
+filtersEl.appendChild(allBtn);
+
+allTags.forEach(tag => {
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn';
+  btn.textContent = tag;
+  btn.addEventListener('click', () => setFilter(tag));
+  filtersEl.appendChild(btn);
+});
+
+let activeFilter = null;
+let activeSort = 'recent'; // 'recent' | 'top-rated'
+
+function setFilter(tag) {
+  activeFilter = tag;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', tag === null ? b.textContent === 'All' : b.textContent === tag);
+  });
+  renderBooks();
+}
+
+// Sort controls
+const sortBarEl = document.getElementById('sortBar');
+const sortOptions = [
+  { key: 'recent', label: 'Recent' },
+  { key: 'top-rated', label: 'Top Rated' }
+];
+
+sortOptions.forEach(opt => {
+  const btn = document.createElement('button');
+  btn.className = 'sort-btn' + (opt.key === activeSort ? ' active' : '');
+  btn.textContent = opt.label;
+  btn.dataset.sort = opt.key;
+  btn.addEventListener('click', () => {
+    activeSort = opt.key;
+    document.querySelectorAll('.sort-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.sort === opt.key);
+    });
+    renderBooks();
+  });
+  sortBarEl.appendChild(btn);
+});
+
+function sortBooks(list) {
+  return [...list].sort((a, b) => {
+    // Pinned books always float to the top
+    if (a.pinned && !b.pinned) return -1;
+    if (!a.pinned && b.pinned) return 1;
+
+    if (activeSort === 'top-rated') {
+      const ra = a.rating || 0;
+      const rb = b.rating || 0;
+      if (rb !== ra) return rb - ra;
+      // Tie-break by recent
+      return (b.lastUpdated || '').localeCompare(a.lastUpdated || '');
+    }
+
+    // Default: most recently updated
+    return (b.lastUpdated || '').localeCompare(a.lastUpdated || '');
+  });
+}
+
+document.getElementById('search').addEventListener('input', () => renderBooks());
+
+function renderBooks() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  const grid = document.getElementById('grid');
+
+  const filtered = books.filter(b => {
+    const matchesFilter = !activeFilter || b.tags.includes(activeFilter);
+    const matchesSearch = !q ||
+      b.title.toLowerCase().includes(q) ||
+      b.author.toLowerCase().includes(q) ||
+      b.tags.some(t => t.toLowerCase().includes(q));
+    return matchesFilter && matchesSearch;
+  });
+
+  const sorted = sortBooks(filtered);
+
+  document.getElementById('bookCount').textContent =
+    `${sorted.length} book${sorted.length !== 1 ? 's' : ''} on the shelf`;
+
+  if (sorted.length === 0) {
+    grid.innerHTML = '<div class="empty-state">No books match that search. Try a different term or clear the filter.</div>';
+    return;
+  }
+
+  grid.innerHTML = sorted.map((b, i) => {
+    const slug = b.slug || toSlug(b.title);
+    const ribbonHTML = b.status && statusLabels[b.status]
+      ? `<div class="card-ribbon status-${b.status}">${statusLabels[b.status]}</div>`
+      : '';
+    const pinHTML = b.pinned
+      ? `<div class="card-pin" title="Pinned favorite">📌</div>`
+      : '';
+    const hasRating = b.rating !== undefined && b.rating !== null;
+    return `
+    <div class="card" style="animation-delay: ${i * 0.06}s" onclick="window.location.href='${slug}.html'" role="link" tabindex="0" aria-label="Read more about ${b.title}">
+      ${ribbonHTML}
+      ${pinHTML}
+      <div class="card-cover">
+        ${b.cover
+          ? `<img src="${b.cover}" alt="${b.title} cover" loading="lazy" onerror="this.parentElement.innerHTML='<span class=placeholder>\u{1F4D6}</span>'">`
+          : '<span class="placeholder">\u{1F4D6}</span>'}
+      </div>
+      <div class="card-overlay">
+        <div class="card-tags">${b.tags.map(t => `<span class="card-tag">${t}</span>`).join('')}</div>
+        <div class="card-title">${b.title}</div>
+        <div class="card-author">by ${b.author}</div>
+        ${hasRating ? `
+        <div class="card-rating">
+          <span class="card-stars">${starsHTML(b.rating)}</span>
+          <span class="card-score">${b.rating}/10</span>
+        </div>` : ''}
+        <div class="card-review">${b.review}</div>
+        <div class="card-actions">
+          <a class="card-link" href="${b.amazon}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+            Amazon
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </a>
+          <span class="card-read-more">Click for full review</span>
+        </div>
+      </div>
+    </div>
+  `}).join('');
+}
+
+renderBooks();
+</script>
+</body>
+</html>
