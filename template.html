@@ -8,15 +8,17 @@
   REVIEW PAGE TEMPLATE — Bradley's Bookshelf
   ============================================================
   To create a new review page:
-  1. Copy this file and rename it to match the slug in books.html
+  1. Copy this file and rename it to match the slug in index.html
      (e.g. "atomic-habits.html" for slug: "atomic-habits")
   2. Find/replace the placeholders marked with [BRACKETS]
   3. Update the star display to match your rating:
        Full star:  &#9733;
        Empty star: &#9734;
        (rating/2 = full stars, e.g. 8/10 = 4 full + 1 empty)
-  4. Write your review in the <article> section
-  5. Commit and push to GitHub — done!
+  4. Fill in Audience (Everyone / For the Curious / Deep Cut)
+     and Vibe (3-6 word label like "Changed how I think")
+  5. Write your review in the <article> section
+  6. Commit and push to GitHub — done!
   ============================================================
 -->
 <title>[BOOK TITLE] — Bradley's Bookshelf</title>
@@ -339,8 +341,12 @@
     <dd>[MONTH YEAR]</dd>
     <dt>Genre</dt>
     <dd>[GENRE]</dd>
-    <dt>Who it's for</dt>
-    <dd>[ONE-LINE AUDIENCE]</dd>
+    <dt>Audience</dt>
+    <dd>[Everyone / For the Curious / Deep Cut]</dd>
+    <dt>Vibe</dt>
+    <dd>[3-6 word vibe label, e.g. "Changed how I think"]</dd>
+    <dt>Rating</dt>
+    <dd>[X]/10</dd>
   </dl>
 
   <!-- YOUR REVIEW — write below -->
@@ -358,9 +364,6 @@
   <p></p>
 
   <h2>Who Should Read This</h2>
-  <p></p>
-
-  <h2>Rating: [X]/10</h2>
   <p></p>
 
 </article>

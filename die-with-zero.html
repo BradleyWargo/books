@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die with Zero — Bradley's Bookshelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fffef9;
+    --text: #2C2C2C;
+    --text-muted: #5a6068;
+    --accent: #15588D;
+    --accent-hover: #0e4270;
+    --orange: #F37652;
+    --orange-hover: #e0613d;
+    --orange-light: rgba(243, 118, 82, 0.10);
+    --border: #e6dfd6;
+    --font-display: 'EB Garamond', Georgia, serif;
+    --font-body: 'Poppins', -apple-system, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* PAGE HERO BACKGROUND */
+  .page-hero-bg {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 1rem;
+  }
+
+  .page-hero-bg::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('FloatingBookshelf2.png') center center / cover no-repeat;
+    opacity: 0.22;
+    z-index: 0;
+  }
+
+  .page-hero-bg::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    z-index: 1;
+  }
+
+  .page-hero-bg > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* NAV */
+  .nav {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+  .nav-back::before { content: "\2190\00a0"; }
+
+  /* HERO */
+  .hero {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 0;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  .hero-cover {
+    flex-shrink: 0;
+    width: 180px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+  }
+
+  .hero-cover img {
+    width: 100%;
+    display: block;
+  }
+
+  .hero-info {
+    flex: 1;
+    padding-top: 0.5rem;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: var(--orange);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-author {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-stars {
+    color: #F5C842;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+  .hero-score {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .hero-amazon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+
+  .hero-amazon:hover { background: var(--orange-hover); }
+
+  .hero-amazon svg { width: 14px; height: 14px; }
+
+  /* REVIEW BODY */
+  .review {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 1rem;
+  }
+
+  .review h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  .review h2:first-child { margin-top: 0; }
+
+  .review p {
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+  }
+
+  .review blockquote {
+    border-left: 3px solid var(--orange);
+    padding: 0.8rem 1.2rem;
+    margin: 1.5rem 0;
+    background: var(--orange-light);
+    border-radius: 0 8px 8px 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .review .meta-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin: 2rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 2rem;
+    font-size: 0.88rem;
+  }
+
+  .meta-box dt {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .meta-box dd {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* FOOTER */
+  .page-footer {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .page-footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .page-footer a:hover { text-decoration: underline; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1rem 0;
+    }
+    .hero-cover { width: 150px; }
+    .hero-tags { justify-content: center; }
+    .nav, .review, .page-footer { padding-left: 1rem; padding-right: 1rem; }
+    .review .meta-box { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-hero-bg">
+<nav class="nav">
+  <a class="nav-back" href="books.html">Back to Bookshelf</a>
+  <a href="https://bradleywargo.com">bradleywargo.com</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-cover">
+    <img src="https://covers.openlibrary.org/b/isbn/9780358567097-L.jpg" alt="Die with Zero cover">
+  </div>
+  <div class="hero-info">
+    <div class="hero-tags">
+      <span class="hero-tag">Finance</span>
+      <span class="hero-tag">Self-Improvement</span>
+    </div>
+    <h1 class="hero-title">Die with Zero</h1>
+    <div class="hero-author">by Bill Perkins</div>
+    <div class="hero-rating">
+      <span class="hero-stars">&#9733;&#9733;&#9733;&#9734;&#9734;</span>
+      <span class="hero-score">7/10</span>
+    </div>
+    <a class="hero-amazon" href="https://www.amazon.com/dp/0358099765?tag=YOURTAG-20" target="_blank" rel="noopener noreferrer">
+      View on Amazon
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+    </a>
+  </div>
+</div>
+</div>
+
+<article class="review">
+
+  <!-- BOOK DETAILS -->
+  <dl class="meta-box">
+    <dt>Pages</dt>
+    <dd>240</dd>
+    <dt>Published</dt>
+    <dd>July 2020</dd>
+    <dt>Genre</dt>
+    <dd>Personal Finance, Life Philosophy</dd>
+    <dt>Who it's for</dt>
+    <dd>Anyone saving for "someday" who worries someday never comes</dd>
+  </dl>
+
+  <!-- YOUR REVIEW — replace the placeholder text below -->
+
+  <h2>Why I Picked It Up</h2>
+  <p>[Your notes here — what made you grab this one? A recommendation, a podcast, the title alone?]</p>
+
+  <h2>What It's About</h2>
+  <p>[High-level summary — what's the book's core argument or premise?]</p>
+
+  <h2>What Stuck with Me</h2>
+
+  <blockquote>"Your most precious resource isn't money — it's time."</blockquote>
+
+  <p>[What ideas, chapters, or moments landed hardest? What do you still think about?]</p>
+
+  <h2>Who Should Read This</h2>
+  <p>[Who would get the most out of it? Who might not vibe with it?]</p>
+
+  <h2>Rating: 7/10</h2>
+  <p>[Your final take — what earns it this score, and what holds it back?]</p>
+
+</article>
+
+<footer class="page-footer">
+  <a href="books.html">&larr; Back to Bookshelf</a>
+  <span>Bradley's Bookshelf</span>
+</footer>
+
+</body>
+</html>
